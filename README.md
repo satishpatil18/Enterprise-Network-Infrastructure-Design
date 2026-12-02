@@ -68,18 +68,23 @@ The simulated organization, TechNova Solutions, represents a medium-sized IT com
 ```text
 Enterprise-Network-Infrastructure-Design/
 ├── configs/
+│   ├── EDGE-R1.txt
+│   ├── SW-ACCESS-01.txt
+│   └── SW-CORE-01.txt
 ├── screenshots/
+│   └── topology.png
 └── README.md
 ```
 
 ## 7. Testing and Verification
 
-Connectivity has been verified using ICMP ping tests between:
+Connectivity has been verified using ICMP ping tests from PC-HR-01:
 
-- PC-MGMT-01 and PC-MGMT-02.
-- PC-MGMT-01 and the Management gateway.
-- PC-HR-01 and the HR gateway.
-- PC-HR-01 and Management network hosts.
+- PC-HR-01 to HR gateway (10.10.20.1).
+- PC-HR-01 to PC-MGMT-01 (10.10.10.10).
+- PC-HR-01 to PC-MGMT-02 (10.10.10.11).
+
+All three connectivity tests were successful.
 
 Further security, monitoring, and performance tests will be documented as implementation progresses.
 
