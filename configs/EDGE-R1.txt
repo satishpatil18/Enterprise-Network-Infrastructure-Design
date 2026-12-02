@@ -1,0 +1,191 @@
+EDGE-R1#show running-config
+Building configuration...
+
+Current configuration : 2198 bytes
+!
+! Last configuration change at 12:26:32 UTC Wed Dec 2 2026
+!
+version 15.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname EDGE-R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+
+
+!
+!
+!
+!
+!
+no ip domain lookup
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+redundancy
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ no ip address
+!
+interface Ethernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.10.10.1 255.255.255.224
+!
+interface Ethernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.10.20.1 255.255.255.224
+!
+interface Ethernet0/0.30
+ encapsulation dot1Q 30
+ ip address 10.10.30.1 255.255.255.224
+!
+interface Ethernet0/0.40
+ encapsulation dot1Q 40
+ ip address 10.10.40.1 255.255.255.128
+!
+interface Ethernet0/0.50
+ encapsulation dot1Q 50
+ ip address 10.10.50.1 255.255.255.224
+!
+interface Ethernet0/0.60
+ encapsulation dot1Q 60
+ ip address 10.10.60.1 255.255.255.224
+!
+interface Ethernet0/0.70
+ encapsulation dot1Q 70
+ ip address 10.10.70.1 255.255.255.192
+!
+interface Ethernet0/0.99
+ encapsulation dot1Q 99
+ ip address 10.10.99.1 255.255.255.224
+!
+interface Ethernet0/1
+ no ip address
+ shutdown
+!
+interface Ethernet0/2
+ no ip address
+ shutdown
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+!
+interface Ethernet1/0
+ no ip address
+ shutdown
+!
+interface Ethernet1/1
+ no ip address
+ shutdown
+!
+interface Ethernet1/2
+ no ip address
+ shutdown
+!
+interface Ethernet1/3
+ no ip address
+ shutdown
+!
+interface Ethernet2/0
+ no ip address
+ shutdown
+!
+interface Ethernet2/1
+ no ip address
+ shutdown
+!
+interface Ethernet2/2
+ no ip address
+ shutdown
+!
+interface Ethernet2/3
+ no ip address
+ shutdown
+!
+interface Ethernet3/0
+ no ip address
+ shutdown
+!
+interface Ethernet3/1
+ no ip address
+ shutdown
+!
+interface Ethernet3/2
+ no ip address
+ shutdown
+!
+interface Ethernet3/3
+ no ip address
+ shutdown
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+ transport input none
+!
+!
+end
