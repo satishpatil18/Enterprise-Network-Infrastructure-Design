@@ -1,7 +1,7 @@
 EDGE-R1#show running-config
 Building configuration...
 
-Current configuration : 2137 bytes
+Current configuration : 2340 bytes
 !
 version 15.4
 service timestamps debug datetime msec
@@ -94,6 +94,7 @@ interface Ethernet0/0.60
 interface Ethernet0/0.70
  encapsulation dot1Q 70
  ip address 10.10.70.1 255.255.255.192
+ ip access-group GUEST-IN in
 !         
 interface Ethernet0/0.99
  encapsulation dot1Q 99
@@ -164,6 +165,11 @@ ip forward-protocol nd
 !         
 no ip http server
 no ip http secure-server
+!         
+ip access-list extended GUEST-IN
+ permit ip 10.10.70.0 0.0.0.63 10.10.70.0 0.0.0.63
+ deny   ip 10.10.70.0 0.0.0.63 10.10.0.0 0.0.255.255
+ permit ip 10.10.70.0 0.0.0.63 any
 !         
 !         
 !         
