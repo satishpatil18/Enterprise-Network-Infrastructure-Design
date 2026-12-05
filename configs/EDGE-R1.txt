@@ -1,9 +1,7 @@
-EDGE-R1#show running-config
-Building configuration...
-
-Current configuration : 3843 bytes
+EDGE-R1#show startup-config
+Using 5077 out of 524288 bytes
 !
-! Last configuration change at 16:45:48 UTC Fri Dec 4 2026
+! Last configuration change at 16:15:00 UTC Sat Dec 5 2026
 !
 version 15.4
 service timestamps debug datetime msec
@@ -72,43 +70,63 @@ interface Ethernet0/0
 interface Ethernet0/0.10
  encapsulation dot1Q 10
  ip address 10.10.10.1 255.255.255.224
+ ip access-group MANAGEMENT-IN in
+ ip nat inside
+ ip virtual-reassembly in
 !
 interface Ethernet0/0.20
  encapsulation dot1Q 20
  ip address 10.10.20.1 255.255.255.224
  ip access-group HR-IN in
+ ip nat inside
+ ip virtual-reassembly in
 !
 interface Ethernet0/0.30
  encapsulation dot1Q 30
  ip address 10.10.30.1 255.255.255.224
  ip access-group FINANCE-IN in
+ ip nat inside
+ ip virtual-reassembly in
 !
 interface Ethernet0/0.40
  encapsulation dot1Q 40
  ip address 10.10.40.1 255.255.255.128
  ip access-group ENGINEERING-IN in
+ ip nat inside
+ ip virtual-reassembly in
 !
 interface Ethernet0/0.50
  encapsulation dot1Q 50
  ip address 10.10.50.1 255.255.255.224
  ip access-group IT-SUPPORT-IN in
+ ip nat inside
+ ip virtual-reassembly in
 !
 interface Ethernet0/0.60
  encapsulation dot1Q 60
  ip address 10.10.60.1 255.255.255.224
+ ip nat inside
+ ip virtual-reassembly in
 !
 interface Ethernet0/0.70
  encapsulation dot1Q 70
  ip address 10.10.70.1 255.255.255.192
  ip access-group GUEST-IN in
+ ip nat inside
+ ip virtual-reassembly in
 !
 interface Ethernet0/0.99
  encapsulation dot1Q 99
  ip address 10.10.99.1 255.255.255.224
+ ip access-group NETWORK-MGMT-IN in
+ ip nat inside
+ ip virtual-reassembly in
 !
 interface Ethernet0/1
- no ip address
- shutdown
+ description WAN-TO-ISP-R1
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ ip virtual-reassembly in
 !
 interface Ethernet0/2
  no ip address
@@ -171,6 +189,18 @@ ip forward-protocol nd
 !
 no ip http server
 no ip http secure-server
+ip nat inside source list NAT-INSIDE interface Ethernet0/1 overload
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+!
+ip access-list standard NAT-INSIDE
+ permit 10.10.10.0 0.0.0.31
+ permit 10.10.20.0 0.0.0.31
+ permit 10.10.30.0 0.0.0.31
+ permit 10.10.40.0 0.0.0.127
+ permit 10.10.50.0 0.0.0.31
+ permit 10.10.60.0 0.0.0.31
+ permit 10.10.70.0 0.0.0.63
+ permit 10.10.99.0 0.0.0.31
 !
 ip access-list extended ENGINEERING-IN
  permit ip 10.10.40.0 0.0.0.127 10.10.40.0 0.0.0.127
@@ -183,10 +213,8 @@ ip access-list extended ENGINEERING-IN
  permit ip 10.10.40.0 0.0.0.127 any
 ip access-list extended FINANCE-IN
  permit ip 10.10.30.0 0.0.0.31 10.10.30.0 0.0.0.31
- deny   ip 10.10.30.0 0.0.0.31 10.10.10.0 0.0.0.31
- deny   ip 10.10.30.0 0.0.0.31 10.10.20.0 0.0.0.31
- deny   ip 10.10.30.0 0.0.0.31 10.10.40.0 0.0.0.127
- deny   ip 10.10.30.0 0.0.0.31 10.10.99.0 0.0.0.31
+ permit ip 10.10.30.0 0.0.0.31 10.10.60.0 0.0.0.31
+ deny   ip 10.10.30.0 0.0.0.31 10.10.0.0 0.0.255.255
  permit ip 10.10.30.0 0.0.0.31 any
 ip access-list extended GUEST-IN
  permit ip 10.10.70.0 0.0.0.63 10.10.70.0 0.0.0.63
@@ -194,9 +222,8 @@ ip access-list extended GUEST-IN
  permit ip 10.10.70.0 0.0.0.63 any
 ip access-list extended HR-IN
  permit ip 10.10.20.0 0.0.0.31 10.10.20.0 0.0.0.31
- deny   ip 10.10.20.0 0.0.0.31 10.10.30.0 0.0.0.31
- deny   ip 10.10.20.0 0.0.0.31 10.10.99.0 0.0.0.31
- deny   ip 10.10.20.0 0.0.0.31 10.10.10.0 0.0.0.31
+ permit ip 10.10.20.0 0.0.0.31 10.10.60.0 0.0.0.31
+ deny   ip 10.10.20.0 0.0.0.31 10.10.0.0 0.0.255.255
  permit ip 10.10.20.0 0.0.0.31 any
 ip access-list extended IT-SUPPORT-IN
  permit ip 10.10.50.0 0.0.0.31 10.10.50.0 0.0.0.31
@@ -204,6 +231,17 @@ ip access-list extended IT-SUPPORT-IN
  permit ip 10.10.50.0 0.0.0.31 10.10.99.0 0.0.0.31
  deny   ip 10.10.50.0 0.0.0.31 10.10.0.0 0.0.255.255
  permit ip 10.10.50.0 0.0.0.31 any
+ip access-list extended MANAGEMENT-IN
+ permit ip 10.10.10.0 0.0.0.31 10.10.10.0 0.0.0.31
+ permit ip 10.10.10.0 0.0.0.31 10.10.60.0 0.0.0.31
+ deny   ip 10.10.10.0 0.0.0.31 10.10.0.0 0.0.255.255
+ permit ip 10.10.10.0 0.0.0.31 any
+ip access-list extended NETWORK-MGMT-IN
+ permit ip 10.10.99.0 0.0.0.31 10.10.99.0 0.0.0.31
+ permit icmp 10.10.99.0 0.0.0.31 10.10.50.0 0.0.0.31 echo-reply
+ permit tcp 10.10.99.0 0.0.0.31 10.10.50.0 0.0.0.31 established
+ deny   ip 10.10.99.0 0.0.0.31 10.10.0.0 0.0.255.255
+ permit ip 10.10.99.0 0.0.0.31 any
 !
 !
 !
@@ -226,3 +264,5 @@ line vty 0 4
 !
 !
 end
+
+EDGE-R1#
